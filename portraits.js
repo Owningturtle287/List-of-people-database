@@ -80,6 +80,6 @@ if(long){for(let sign of [-1,1])out+=path('M'+f(cx+sign*(faceW-2))+' '+f(eyeY-16
 }else{for(let sign of [-1,1])out+=path('M'+f(cx+sign*(faceW-5))+' '+f(top+34)+' Q'+f(cx+sign*(faceW+4))+' '+f(eyeY-13)+' '+f(cx+sign*(faceW-2))+' '+f(eyeY+1),"none",hair,5,.9)}
 if(q.glasses&&R()<.54&&!child){let gw=eyeW+4,gh=7.5;for(let sign of [-1,1]){let x=cx+sign*eyeGap;out+='<rect x="'+f(x-gw)+'" y="'+f(eyeY-gh)+'" width="'+f(gw*2)+'" height="'+f(gh*2)+'" rx="'+(style%2?4:7)+'" fill="#e9f7fb" fill-opacity=".09" stroke="#4f4c43" stroke-width="1.6"/>';out+=path('M'+f(x-sign*gw)+' '+f(eyeY-1)+'L'+f(cx+sign*3)+' '+f(eyeY-2),"none","#4f4c43",1.3)}}
 out+='</g></svg>';return out}
-function uri(p){let k=CATALOG[p.id]?String(p.id):JSON.stringify(profile(p));if(!cache.has(k))cache.set(k,"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg(p)));return cache.get(k)}
+function uri(p){let k=CATALOG[p.id]?String(p.id):JSON.stringify(profile(p));if(!cache.has(k)){let art=svg(p);cache.set(k,typeof document!=="undefined"&&typeof URL.createObjectURL==="function"?URL.createObjectURL(new Blob([art],{type:"image/svg+xml"})):"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(art))}return cache.get(k)}
 const api={svg,uri,profile,count:Object.keys(CATALOG).length};if(typeof module!=="undefined"&&module.exports)module.exports=api;else root.IslandPortraits=api;
 })(typeof globalThis!=="undefined"?globalThis:this);
